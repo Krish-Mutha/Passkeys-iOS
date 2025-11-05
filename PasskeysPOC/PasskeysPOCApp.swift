@@ -2,19 +2,21 @@
 //  PasskeysPOCApp.swift
 //  PasskeysPOC
 //
-//  Created by Krish U on 04/11/25.
+//  Passkey Demo App - WebAuthn + Face ID / Touch ID authentication
 //
 
 import SwiftUI
 
 @main
 struct PasskeysPOCApp: App {
-    let persistenceController = PersistenceController.shared
-
+    
+    // Create a single shared instance of AuthViewModel
+    @StateObject private var authViewModel = AuthViewModel()
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                .environmentObject(authViewModel)
         }
     }
 }
